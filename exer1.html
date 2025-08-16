@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- React -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <title>Aula 11 - Exercícios</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { margin: 5px; padding: 8px 15px; cursor: pointer; }
+    .caixa { border: 1px solid #ccc; padding: 20px; margin-top: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Exercícios Aula 11</h1>
+  <div id="raiz"></div>
+
+  <script type="text/babel">
+    // Exercício 1
+    function Cabecalho() {
+      return <h2>Bem-vindo ao meu site!</h2>
+    }
+
+    // Exercício 2
+    function Rodape() {
+      return <footer><p>© 2025 - Meu rodapé</p></footer>
+    }
+
+    // Exercício 3
+    function Conteudo() {
+      return <p>Este é o conteúdo principal da página.</p>
+    }
+
+    // Exercício 4 - Combinando os três
+    function AppCompleto() {
+      return (
+        <div>
+          <Cabecalho />
+          <Conteudo />
+          <Rodape />
+        </div>
+      )
+    }
+
+    // Componente principal com navegação
+    function App() {
+      const [exercicio, setExercicio] = React.useState(1)
+
+      let componente
+      if (exercicio === 1) componente = <Cabecalho />
+      if (exercicio === 2) componente = <Rodape />
+      if (exercicio === 3) componente = <Conteudo />
+      if (exercicio === 4) componente = <AppCompleto />
+
+      return (
+        <div>
+          <div>
+            <button onClick={() => setExercicio(1)}>Exercício 1</button>
+            <button onClick={() => setExercicio(2)}>Exercício 2</button>
+            <button onClick={() => setExercicio(3)}>Exercício 3</button>
+            <button onClick={() => setExercicio(4)}>Exercício 4</button>
+          </div>
+          <div className="caixa">
+            {componente}
+          </div>
+        </div>
+      )
+    }
+
+    // Renderização
+    const root = ReactDOM.createRoot(document.getElementById("raiz"))
+    root.render(<App />)
+  </script>
+</body>
+</html>
+
